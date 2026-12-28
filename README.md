@@ -1,5 +1,7 @@
 # Panda-Gem Mining-v2Python
 
+**[Illustrated Gem Mining guide](Panda-Gem-Mining-v1.1.pdf)** · PDF · 8 pages · v1.1
+
 Mine Al Kharid gems with three banking routes or powermining in BotWithUs V2.
 
 **[Download gem_miner.py](gem_miner.py?raw=true)** · Windows · Mining 20+ · One Python file · v1.1

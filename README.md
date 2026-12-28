@@ -1,15 +1,15 @@
-# Gem Miner
+# Panda-Gem Mining-v2Python
 
 Mine Al Kharid gems with three banking routes or powermining in BotWithUs V2.
 
-**[Download gem_miner.py](gem_miner.py?raw=true)** · Windows · Mining 20+ · One Python file
+**[Download gem_miner.py](gem_miner.py?raw=true)** · Windows · Mining 20+ · One Python file · v1.1
 
 ## Install
 
 1. Download the file above. If your browser opens the code, press **Ctrl+S** and save it as `gem_miner.py`.
 2. Press **Win+R**, paste `%USERPROFILE%\.botwithus\scripts\python` and press **Enter**.
 3. Copy `gem_miner.py` into that folder. Check that the filename doesn't end in `.txt`.
-4. In BotWithUs V2, open the script list and launch **Gem Miner**. The **Al Kharid** window opens with four choices.
+4. In BotWithUs V2, open the script list and launch **Panda-Gem Mining-v2Python**. The Al Kharid mining window opens with four choices.
 
 ## Quick start
 

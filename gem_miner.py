@@ -1,4 +1,4 @@
-"""Gem Miner 1.0 | BotWithUs V2 for Windows.
+"""Panda-Gem Mining-v2Python 1.1 | BotWithUs V2 for Windows.
 
 Start logged in near a bank, with a pickaxe equipped or on your tool belt.
 Unlock Burthorpe for banking and Al Kharid for lodestone or power mode.
@@ -25,6 +25,7 @@ from botwithus.api import (BotScript, EntityDefs, Lodestone, SceneObjects, Skill
 from botwithus.api.banking import BACKPACK_COMPONENT, COMPONENT_REFS, WithdrawMode
 from botwithus.core.walk import moves_mask
 
+TITLE = "Panda-Gem Mining-v2Python"
 METHODS = ("Return by Al Kharid lodestone", "Return by Archaeology journal",
            "Powermining", "Return by mystical sand seed")
 JOURNAL, SEED = 49429, 54004
@@ -282,7 +283,7 @@ class ControlWindow:
         def font_of(key):
             height, weight = {"small": (-12, 400), "label": (-11, 700),
                               "body": (-14, 400), "bold": (-14, 700),
-                              "big": (-28, 700)}[key]
+                              "big": (-23, 700)}[key]
             if key not in fonts:       # 5 = ClearType
                 fonts[key] = gdi32.CreateFontW(height, 0, 0, 0, weight, 0, 0, 0,
                                                1, 0, 0, 5, 0, "Segoe UI")
@@ -311,9 +312,8 @@ class ControlWindow:
             user32.FillRect(dc, ctypes.byref(wintypes.RECT(0, 0, WIDTH, HEIGHT)), background)
             gdi32.DeleteObject(background)
             gdi32.SetBkMode(dc, 1)
-            text(dc, "Al Kharid", (18, 9, 210, 45), "big")
-            text(dc, "GEM MINER", (212, 10, 442, 45), "label", MUTED, 2)
-            text(dc, "UNCOMMON GEM ROCKS", (20, 42, 440, 63), "label", GREEN)
+            text(dc, TITLE, (18, 9, 442, 45), "big")
+            text(dc, "AL KHARID  ·  UNCOMMON GEM ROCKS", (20, 42, 440, 63), "label", GREEN)
             for i, method in enumerate(METHODS):
                 top = 72 + 40*i
                 selected = i == self.selected
@@ -402,7 +402,7 @@ class ControlWindow:
         style = 0x10CA0000 | 0x02000000
         outer = wintypes.RECT(0, 0, WIDTH, HEIGHT)
         user32.AdjustWindowRectEx(ctypes.byref(outer), style, False, 0x8)
-        window = user32.CreateWindowExW(0x8, name, "Gem Miner", style, 60, 60,
+        window = user32.CreateWindowExW(0x8, name, TITLE, style, 60, 60,
                                         outer.right - outer.left,
                                         outer.bottom - outer.top,
                                         None, None, instance, None)        # 0x8 = topmost
@@ -424,7 +424,7 @@ class Hold(Exception):
     """Wait for the player to correct a specific condition."""
 
 
-@script_manifest(name="Gem Miner", version="1.0",
+@script_manifest(name="Panda-Gem Mining-v2Python", version="1.1",
                  description="Mine uncommon gem rocks in Al Kharid.", category="Mining")
 class GemMiner(BotScript):
     def on_start(self, ctx):
@@ -444,7 +444,7 @@ class GemMiner(BotScript):
         self.reset()
         self.window = ControlWindow(self.toggle, self.stop, METHODS, self.select, 0)
         if not self.window.open():
-            ctx.log.warn("Could not open Gem Miner: %s", self.window.error)
+            ctx.log.warn("Could not open Panda-Gem Mining-v2Python: %s", self.window.error)
             self.closed = True
         self.refresh()
 
@@ -505,7 +505,7 @@ class GemMiner(BotScript):
         self.running = False
         self.check_power = True
         self.status, self.detail = "Check setup", message
-        self.ctx.log.warn("Gem Miner paused: %s", message)
+        self.ctx.log.warn("Panda-Gem Mining-v2Python paused: %s", message)
         self.wait_key = None
         self.pending = None
         self.cancel()
@@ -538,7 +538,7 @@ class GemMiner(BotScript):
             self.pending = receipt, now+timeout, label
         if fn() is False:
             raise Hold(label + " refused. Check and resume.")
-        self.ctx.log.info("Gem Miner: %s", label)
+        self.ctx.log.info("Panda-Gem Mining-v2Python: %s", label)
         return True
 
     def on_loop(self):
@@ -548,7 +548,7 @@ class GemMiner(BotScript):
         dt, self.last = max(0, self.now-self.last), self.now
         try:
             if self.window.error:
-                self.ctx.log.warn("Gem Miner window: %s", self.window.error)
+                self.ctx.log.warn("Panda-Gem Mining-v2Python window: %s", self.window.error)
                 return -1
             if self.cancel_requested:
                 self.cancel()
@@ -613,7 +613,7 @@ class GemMiner(BotScript):
             self.hold(str(exc))
         except Exception as exc:
             self.errors += 1
-            self.ctx.log.warn("Gem Miner read: %s", exc)
+            self.ctx.log.warn("Panda-Gem Mining-v2Python read: %s", exc)
             self.detail = "Waiting for the client"
             if self.errors >= 4:
                 self.hold("Client unavailable. Check login and resume.")
